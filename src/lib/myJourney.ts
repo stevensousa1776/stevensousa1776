@@ -40,7 +40,7 @@ export const myJourney: Accomplishments[] = [
   {
     type: "work",
     date: "August 2022 – September 2025",
-    title: "Business Intelligence Developer",
+    title: "Business Intelligence Developer (Engineering Administrator)",
     company: "Tech Etch, Inc.",
     description: [
       "● Collaborated with stakeholders to develop an early job delivery Power BI report, contributing to a $4.0M yearly revenue increase.",
