@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
-export const alt = "About Steven Sousa - Freelance Web Developer";
+export const alt = "About Steven Sousa — Software Engineer";
 export const size = {
   width: 1200,
   height: 630,
@@ -66,7 +66,7 @@ export default async function Image() {
               marginTop: 20,
             }}
           >
-            Freelance Web Developer specializing in Next.js, React & TypeScript
+            Production mobile, web & backend engineering
           </div>
         </div>
 

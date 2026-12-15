@@ -27,7 +27,7 @@ const categoryLabel: Record<Project["category"], string> = {
 const MAX_BADGES = 4;
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const isLive = project.status === "Live" && !!project.link;
+  const hasLink = project.status !== "Under Development" && !!project.link;
   const isGitHub = project.link?.includes("github.com");
   const viewLabel = isGitHub ? "View on GitHub" : "View Project";
 
@@ -36,8 +36,8 @@ export default function ProjectCard({ project }: { project: Project }) {
       {/* ── Image ──────────────────────────────────────────────── */}
       <div className="relative overflow-hidden">
         <AspectRatio ratio={16 / 9}>
-          {isLive ? (
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="block h-full">
+          {hasLink ? (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="relative block h-full project-image-link">
               <Image
                 src={project.image}
                 alt={project.name}
@@ -63,13 +63,13 @@ export default function ProjectCard({ project }: { project: Project }) {
         <div className="absolute top-3 right-3 z-10">
           <span
             className={
-              isLive
+              hasLink
                 ? "inline-flex items-center gap-1.5 rounded-full border border-green-500/30 bg-background/85 backdrop-blur-sm px-2.5 py-1 text-xs font-semibold text-green-600 dark:text-green-400 shadow-sm"
                 : "inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-background/85 backdrop-blur-sm px-2.5 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400 shadow-sm"
             }
           >
             <span
-              className={`size-1.5 rounded-full ${isLive ? "bg-green-500" : "bg-amber-500"}`}
+              className={`size-1.5 rounded-full ${hasLink ? "bg-green-500" : "bg-amber-500"}`}
             />
             {project.status}
           </span>
@@ -81,7 +81,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {/* Category + name */}
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mb-1">
-            {categoryLabel[project.category]}
+            {project.isSpecWork ? "Spec Work" : categoryLabel[project.category]}
           </p>
           <h3 className="font-bold text-base leading-snug">{project.name}</h3>
         </div>
@@ -108,7 +108,7 @@ export default function ProjectCard({ project }: { project: Project }) {
 
       {/* ── Footer ─────────────────────────────────────────────── */}
       <div className="flex gap-2 px-6 pt-4 pb-6 border-t border-border/50">
-        {isLive ? (
+        {hasLink ? (
           <Button asChild size="sm" className="flex-1">
             <a href={project.link} target="_blank" rel="noopener noreferrer">
               <ExternalLink className="size-3.5" />
@@ -175,7 +175,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             </div>
 
             <SheetFooter className="border-t border-border pt-4">
-              {isLive && (
+              {hasLink && (
                 <Button asChild>
                   <a href={project.link} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="size-4" />
@@ -183,7 +183,7 @@ export default function ProjectCard({ project }: { project: Project }) {
                   </a>
                 </Button>
               )}
-              {!isLive && (
+              {!hasLink && (
                 <Button disabled>Coming Soon</Button>
               )}
             </SheetFooter>

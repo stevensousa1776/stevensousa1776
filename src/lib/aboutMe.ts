@@ -5,14 +5,14 @@ interface AboutMe {
 export const aboutMe: AboutMe[] = [
   {
     paragraph:
-      "Hi there! I'm Steven Sousa, a freelance web developer specializing in building impactful web applications for businesses. I turn ideas into polished digital solutions, delivering on time and within budget while ensuring seamless client collaboration.",
+      "I'm a software engineer at Symmons Industries and the sole mobile engineer responsible for Evolution's iOS and Android app. I own the mobile application from architecture and feature development through QA, app store releases, and production support, working with React Native, TypeScript, and Expo.",
   },
   {
     paragraph:
-      "I build seamless web experiences using Next.js, TypeScript, Shadcn, and Tailwind CSS. I love tackling complex problems and creating scalable, user-focused solutions that actually make a difference.",
+      "I've brought FacilitiesAI's conversational and voice experiences to mobile through streaming responses, real-time audio, and ElevenLabs integrations. Beyond mobile, I build secure Salesforce provisioning APIs and fault-tolerant contract synchronization services with Java, Spring Boot, and PostgreSQL. I've also automated mobile deployments, native builds, and store submissions with Expo Updates and EAS Workflows.",
   },
   {
     paragraph:
-      "When I'm not coding, you’ll find me strumming my guitar, hitting the gym, gaming, or riding my motorcycle. These hobbies fuel my discipline, focus, and strategic thinking — qualities I bring to every project I build.",
+      "I earned my B.S. in Computer Science, summa cum laude, from Bridgewater State University in May 2025. Outside of engineering, you'll find me playing guitar, working out, gaming, or riding my motorcycle.",
   },
 ];

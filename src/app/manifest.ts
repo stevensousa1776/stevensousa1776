@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
+import { profile } from "@/lib/siteConfig";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Steven Sousa - Freelance Web Developer",
+    name: "Steven Sousa — Software Engineer",
     short_name: "Steven Sousa",
-    description:
-      "Freelance web developer specializing in Next.js, TypeScript, React, and Tailwind CSS. Building impactful web applications for businesses.",
+    description: profile.description,
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

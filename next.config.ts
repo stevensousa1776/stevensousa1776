@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  redirects: async () => [
+    {
+      source: "/Resume.pdf",
+      destination: "/Steven%20Sousa%20-%20Resume.pdf",
+      permanent: true,
+    },
+  ],
   headers: async () => [
     {
       source: "/:path*.pdf",

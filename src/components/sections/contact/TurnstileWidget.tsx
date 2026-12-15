@@ -2,6 +2,9 @@
 
 import Script from "next/script";
 import { useRef, useCallback, useEffect } from "react";
+import { profile } from "@/lib/siteConfig";
+
+const siteKey = process.env.NEXT_PUBLIC_CLOUDFLARE_SITE_KEY;
 
 declare global {
   interface Window {
@@ -23,9 +26,9 @@ export function TurnstileWidget({ onSuccess, onExpire, onError, widgetIdRef }: T
   const containerRef = useRef<HTMLDivElement>(null);
 
   const render = useCallback(() => {
-    if (!containerRef.current || !window.turnstile || widgetIdRef.current) return;
+    if (!siteKey || !containerRef.current || !window.turnstile || widgetIdRef.current) return;
     widgetIdRef.current = window.turnstile.render(containerRef.current, {
-      sitekey: process.env.NEXT_PUBLIC_CLOUDFLARE_SITE_KEY!,
+      sitekey: siteKey,
       theme: "auto",
       callback: onSuccess,
       "expired-callback": onExpire,
@@ -39,6 +42,14 @@ export function TurnstileWidget({ onSuccess, onExpire, onError, widgetIdRef }: T
       render();
     }
   }, [render, widgetIdRef]);
+
+  if (!siteKey) {
+    return (
+      <p className="text-sm text-muted-foreground" role="status">
+        Contact form unavailable. <a href={`mailto:${profile.email}`} className="underline">Email me directly</a>.
+      </p>
+    );
+  }
 
   return (
     <>

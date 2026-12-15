@@ -10,7 +10,7 @@ import AnimatedCard from "./AnimatedCard";
 
 const FILTERS = [
   { value: "all", label: "All" },
-  { value: "professional", label: "Client Work" },
+  { value: "professional", label: "Websites" },
   { value: "web", label: "Web Apps" },
   { value: "python", label: "Python" },
 ] as const;
@@ -47,7 +47,7 @@ export default function ProjectsGrid() {
   const filterInView = useInView(filterRef, { once: true, margin: "-40px" });
 
   const filteredFeatured =
-    activeFilter === "all" || activeFilter === "professional"
+    activeFilter === "all"
       ? featuredProjects
       : featuredProjects.filter((p) => p.category === activeFilter);
 
@@ -75,6 +75,7 @@ export default function ProjectsGrid() {
               key={filter.value}
               variants={filterChipVariants}
               onClick={() => setActiveFilter(filter.value)}
+              aria-pressed={isActive}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 isActive

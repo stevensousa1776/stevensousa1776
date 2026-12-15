@@ -6,30 +6,26 @@ import { siteUrl } from "@/lib/siteConfig";
 
 const pageUrl = `${siteUrl}/about`;
 
+const description =
+  "Steven Sousa's engineering experience: production mobile ownership, conversational and voice AI integrations, Java/Spring Boot services, and enterprise systems.";
+
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Learn about Steven Sousa, a freelance web developer specializing in Next.js, TypeScript, React, and Tailwind CSS. Discover my journey, skills, and passion for building impactful web applications.",
-  keywords: [
-    "Steven Sousa",
-    "about Steven Sousa",
-    "freelance web developer Plymouth MA",
-    "web developer background",
-    "Next.js developer Massachusetts",
-    "TypeScript developer",
-    "React developer for hire",
-    "full-stack developer South Shore MA",
-  ],
+  title: "Experience & About",
+  description,
   openGraph: {
-    title: "About Steven Sousa | Freelance Web Developer",
-    description:
-      "Learn about Steven Sousa, a freelance web developer specializing in Next.js, TypeScript, React, and Tailwind CSS.",
+    title: "Experience & About | Steven Sousa — Software Engineer",
+    description,
     url: pageUrl,
     type: "profile",
   },
-  alternates: {
-    canonical: pageUrl,
+  twitter: {
+    card: "summary_large_image",
+    creator: "@stevensousa1776",
+    title: "Experience & About | Steven Sousa",
+    description,
+    images: [{ url: `${pageUrl}/opengraph-image`, alt: "About Steven Sousa — Software Engineer" }],
   },
+  alternates: { canonical: pageUrl },
 };
 
 export default function AboutPage() {
@@ -37,8 +33,8 @@ export default function AboutPage() {
     <>
       <JsonLd
         type="WebPage"
-        pageName="About Steven Sousa | Freelance Web Developer"
-        pageDescription="Learn about Steven Sousa, a freelance web developer specializing in Next.js, TypeScript, React, and Tailwind CSS."
+        pageName="Experience & About | Steven Sousa — Software Engineer"
+        pageDescription={description}
         pageUrl={pageUrl}
       />
       <BreadcrumbJsonLd
@@ -55,7 +51,7 @@ export default function AboutPage() {
             About Me
           </h1>
           <p className="mt-3 text-muted-foreground text-base md:text-lg animate-fade-slide-down">
-            Freelance Web Developer &amp; Software Engineer
+            Software Engineer · Full Stack, Mobile &amp; AI Integrations
           </p>
         </div>
 

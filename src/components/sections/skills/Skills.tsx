@@ -61,13 +61,15 @@ export default function Skills() {
               variant="secondary"
               className="h-auto px-3 py-1.5 text-sm gap-1.5 rounded-xl font-medium"
             >
-              <Image
+              {skill.icon && (
+                <Image
                 src={skill.icon}
-                alt={skill.name}
+                alt=""
                 width={15}
                 height={15}
                 className={skill.isBlack ? "dark:invert" : ""}
-              />
+                />
+              )}
               {skill.name}
             </Badge>
           </motion.div>

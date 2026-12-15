@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ContactEmail } from '@/components/sections/contact/Email';
 import { verifyTurnstile } from '@/app/api/cloudflare/turnstile/route';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -18,6 +16,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Security check required.' }, { status: 400 });
     }
 
+    if (!process.env.RESEND_API_KEY || !process.env.CLOUDFLARE_SECRET_KEY) {
+      return NextResponse.json({ error: 'Contact form unavailable. Please email me directly.' }, { status: 503 });
+    }
+
     const ip = request.headers.get('CF-Connecting-IP') ?? request.headers.get('X-Forwarded-For');
     const valid = await verifyTurnstile(turnstileToken, ip);
 
@@ -25,6 +27,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Security check failed. Please try again.' }, { status: 403 });
     }
 
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
       from: 'ss@stevensousa.com',
       to: 'silver.steven@hotmail.com',

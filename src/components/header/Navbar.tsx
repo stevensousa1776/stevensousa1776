@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import NavbarLinks from './NavbarLinks';
 import classes from './navbar.module.css';
@@ -14,6 +14,7 @@ export default function Navbar() {
     const [isClosing, setIsClosing] = useState(false);
     const [isImageLoaded, setIsImageLoaded] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -28,6 +29,12 @@ export default function Navbar() {
     }, []);
 
     const closeMenu = () => {
+        if (isClosing) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setIsClosing(false);
+            setIsOpen(false);
+            return;
+        }
         setIsClosing(true);
         setTimeout(() => {
             setIsClosing(false);
@@ -38,7 +45,7 @@ export default function Navbar() {
     return (
         <header>
             <div className="fixed w-full top-4 z-40 max-w-5xl" style={{ left: '50vw', transform: 'translateX(-50%)' }}>
-                <nav className={`relative w-full flex h-[60px] items-center justify-between rounded-full px-8 saturate-100 backdrop-blur-[10px] transition-colors ${scrolled ? 'bg-background/80 shadow-xs border-transparent' : 'bg-background/30 shadow-xl border border-foreground/30'} animate-in fade-in slide-in-from-top-full duration-500 ease-out fill-mode-forwards`} role="navigation">
+                <nav className={`relative w-full flex h-[60px] items-center justify-between rounded-full px-8 saturate-100 backdrop-blur-[10px] transition-colors ${scrolled ? 'bg-background/80 shadow-xs border-transparent' : 'bg-background/30 shadow-xl border border-foreground/30'} animate-in fade-in slide-in-from-top-full duration-500 ease-out fill-mode-forwards`} aria-label="Main">
 
                     {/* Your Navbar content (Left side - Avatar with Skeleton, Right side - Links and Controls) */}
                     <Link href="/" className="inline-block">
@@ -62,7 +69,7 @@ export default function Navbar() {
                         <NavbarLinks className="hidden md:flex gap-8 text-md" />
                         <div className="hidden md:block h-6 w-px bg-gray-400/50 flex-shrink-0" />
                         <ModeToggle />
-                        <button className="md:hidden text-foreground" onClick={() => (isOpen ? closeMenu() : setIsOpen(true))} aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen} >
+                        <button ref={menuButtonRef} className="md:hidden text-foreground" onClick={() => (isOpen ? closeMenu() : setIsOpen(true))} onKeyDown={(event) => { if (event.key === 'Escape' && isOpen) closeMenu(); }} aria-label={isOpen && !isClosing ? 'Close menu' : 'Open menu'} aria-expanded={isOpen && !isClosing} aria-controls={isOpen ? 'mobile-navigation' : undefined} >
                             {isOpen ? (
                                 <svg className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -77,9 +84,9 @@ export default function Navbar() {
 
                     {/* Mobile Menu - Positioned absolutely relative to the fixed nav */}
                     {isOpen && (
-                        <div className={`absolute top-full left-0 right-0 z-50 md:hidden px-4 mt-2 overflow-hidden ${isClosing ? classes['animate-slide-up'] : classes['animate-slide-down']}`}>
+                        <div id="mobile-navigation" inert={isClosing} onKeyDown={(event) => { if (event.key === 'Escape') { closeMenu(); menuButtonRef.current?.focus(); } }} className={`absolute top-full left-0 right-0 z-50 md:hidden px-4 mt-2 overflow-hidden ${isClosing ? classes['animate-slide-up'] : classes['animate-slide-down']}`}>
                             <div className="py-1 flex flex-col bg-background border rounded-2xl shadow-xl w-full max-w-5xl mx-auto">
-                                <NavbarLinks className="flex flex-col items-center space-y-4 w-full" />
+                                <NavbarLinks className="flex flex-col items-center space-y-4 w-full" onLinkClick={closeMenu} />
                             </div>
                         </div>
                     )}

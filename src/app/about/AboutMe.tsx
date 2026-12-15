@@ -19,9 +19,9 @@ import {
 } from "lucide-react";
 
 const stats = [
-  { label: "Years Coding", value: (new Date()).getFullYear() - 2020, icon: Code2 },
-  { label: "Roles Held", value: "3", icon: Briefcase },
-  { label: "Degrees Earned", value: 2, icon: GraduationCap },
+  { label: "Software Engineer Since", value: 2025, icon: Code2 },
+  { label: "Engineering & BI Roles", value: 2, icon: Briefcase },
+  { label: "Computer Science", value: "B.S.", icon: GraduationCap },
 ];
 
 const interests = [
@@ -86,7 +86,7 @@ export default function AboutMe() {
         <div className="flex-1 space-y-4 text-center md:text-left">
           <motion.div variants={itemVariants}>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-1">
-              Plymouth, MA · Available for Freelance
+              Plymouth, MA · Software Engineer
             </p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
               Steven Sousa
@@ -156,13 +156,15 @@ export default function AboutMe() {
               variant="secondary"
               className="h-auto px-3 py-1.5 text-sm gap-1.5 rounded-xl"
             >
-              <Image
+              {skill.icon && (
+                <Image
                 src={skill.icon}
-                alt={skill.name}
+                alt=""
                 width={15}
                 height={15}
                 className={skill.isBlack ? "dark:invert" : ""}
-              />
+                />
+              )}
               {skill.name}
             </Badge>
           ))}

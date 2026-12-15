@@ -24,7 +24,7 @@ export default function Footer() {
         <div className="space-y-2">
           <p className="font-bold text-base tracking-tight">Steven Sousa</p>
           <p className="text-sm text-muted-foreground leading-snug">
-            Freelance Web Developer
+            Software Engineer
           </p>
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <MapPin className="size-3 shrink-0" />
@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-green-500/30 bg-green-500/10 px-2.5 py-1 text-xs font-semibold text-green-600 dark:text-green-400">
             <span className="size-1.5 rounded-full bg-green-500 animate-pulse" />
-            Available for Freelance
+            Open to Opportunities
           </span>
         </div>
 
@@ -40,7 +40,7 @@ export default function Footer() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
             Navigate
           </p>
-          <nav className="flex flex-col gap-1.5">
+          <nav aria-label="Footer" className="flex flex-col gap-1.5">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

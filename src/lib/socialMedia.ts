@@ -1,3 +1,5 @@
+import { profile, siteUrl } from "./siteConfig";
+
 export interface SocialMedia {
     name: string;
     url: string;
@@ -11,19 +13,19 @@ const baseUrl = `/svgs/socials/`;
 export const socialMedia: SocialMedia[] = [
     {
         name: "GitHub",
-        url: "https://www.github.com/Stevensousa67",
+        url: profile.github,
         icon: `${baseUrl}github.svg`,
         isBlack: true,
     },
     {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/stevenssousa/",
+        url: profile.linkedin,
         icon: `${baseUrl}linkedin.svg`,
         isBlack: true,
     },
     {
         name: "Personal Website",
-        url: "https://www.stevensousa.com",
+        url: siteUrl,
         icon: `${baseUrl}earth.svg`,
         isBlack: true,
     },
@@ -47,7 +49,7 @@ export const socialMedia: SocialMedia[] = [
     },
     {
         name: "Email",
-        url: "mailto:silver.steven67@gmail.com",
+        url: `mailto:${profile.email}`,
         icon: `${baseUrl}mail.svg`,
         isBlack: true,
         type: "email",
