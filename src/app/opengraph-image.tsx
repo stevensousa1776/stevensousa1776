@@ -1,8 +1,8 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
-export const alt = "Hire Steven Sousa - Freelance Web Developer for Hire";
+export const alt = "Steven Sousa — Software Engineer, Full Stack, Mobile & AI";
 export const size = {
   width: 1200,
   height: 630,
@@ -42,7 +42,7 @@ export default async function Image() {
         >
           <span>{"const developer = {"}</span>
           <span style={{ marginLeft: 20 }}>{"name: 'Steven Sousa',"}</span>
-          <span style={{ marginLeft: 20 }}>{"role: 'Freelance Web Developer',"}</span>
+          <span style={{ marginLeft: 20 }}>{"role: 'Software Engineer',"}</span>
           <span style={{ marginLeft: 20 }}>{"skills: ['Next.js', 'React', 'TypeScript']"}</span>
           <span>{"};"}</span>
         </div>
@@ -78,7 +78,7 @@ export default async function Image() {
               textTransform: "uppercase",
             }}
           >
-            Freelance Web Developer for Hire
+            Software Engineer
           </div>
           <div
             style={{
@@ -101,7 +101,7 @@ export default async function Image() {
               }}
             />
             <span style={{ color: "#22c55e", fontSize: 16, fontWeight: 500 }}>
-              Available for Projects
+              Mobile · Web · Backend · AI
             </span>
           </div>
           <div
@@ -111,7 +111,7 @@ export default async function Image() {
               marginTop: 20,
             }}
           >
-            {["Next.js", "TypeScript", "React", "Tailwind CSS"].map((tech) => (
+            {["React Native", "TypeScript", "Java", "Spring Boot"].map((tech) => (
               <div
                 key={tech}
                 style={{

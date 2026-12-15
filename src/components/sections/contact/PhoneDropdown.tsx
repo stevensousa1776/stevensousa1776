@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,21 +42,25 @@ const sizeMap = {
 export function PhoneDropdown({ size = "md" }: { size?: "sm" | "md" }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          title="Phone"
-          aria-label="Contact via phone"
-          className={sizeMap[size]}
-        >
-          <Image
-            src="/svgs/socials/phone.svg"
-            alt="Phone"
-            width={size === "sm" ? 16 : 18}
-            height={size === "sm" ? 16 : 18}
-            className="dark:invert"
-          />
-        </button>
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <button
+              aria-label="Contact via phone"
+              className={sizeMap[size]}
+            >
+              <Image
+                src="/svgs/socials/phone.svg"
+                alt="Phone"
+                width={size === "sm" ? 16 : 18}
+                height={size === "sm" ? 16 : 18}
+                className="dark:invert"
+              />
+            </button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent sideOffset={6}>Contact via phone</TooltipContent>
+      </Tooltip>
       <DropdownMenuContent align="start" className="w-40">
         {options.map(({ label, href, icon }) => (
           <DropdownMenuItem key={label} asChild>
@@ -67,7 +72,7 @@ export function PhoneDropdown({ size = "md" }: { size?: "sm" | "md" }) {
             >
               <Image
                 src={icon}
-                alt={label}
+                alt=""
                 width={16}
                 height={16}
                 className="dark:invert"

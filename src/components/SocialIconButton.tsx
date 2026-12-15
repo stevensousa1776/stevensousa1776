@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { PhoneDropdown } from "@/components/sections/contact/PhoneDropdown";
 import type { SocialMedia } from "@/lib/socialMedia";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 const sizeMap = {
   sm: {
@@ -26,40 +27,29 @@ export function SocialIconButton({ social, size = "md" }: SocialIconButtonProps)
     return <PhoneDropdown size={size} />;
   }
 
-  if (social.type === "email") {
-    return (
-      <a
-        href={social.url}
-        title={social.name}
-        aria-label="Send an email"
-        className={s.button}
-      >
-        <Image
-          src={social.icon}
-          alt={social.name}
-          width={s.icon}
-          height={s.icon}
-          className={invertClass}
-        />
-      </a>
-    );
-  }
+  const isEmail = social.type === "email";
+  const label = isEmail ? "Send an email" : social.name;
 
   return (
-    <a
-      href={social.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      title={social.name}
-      className={s.button}
-    >
-      <Image
-        src={social.icon}
-        alt={social.name}
-        width={s.icon}
-        height={s.icon}
-        className={invertClass}
-      />
-    </a>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <a
+          href={social.url}
+          target={isEmail ? undefined : "_blank"}
+          rel={isEmail ? undefined : "noopener noreferrer"}
+          aria-label={label}
+          className={s.button}
+        >
+          <Image
+            src={social.icon}
+            alt=""
+            width={s.icon}
+            height={s.icon}
+            className={invertClass}
+          />
+        </a>
+      </TooltipTrigger>
+      <TooltipContent sideOffset={6}>{label}</TooltipContent>
+    </Tooltip>
   );
 }

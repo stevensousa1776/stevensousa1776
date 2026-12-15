@@ -38,12 +38,12 @@ export default function Contact() {
           <div className="space-y-6">
             <div>
               <h3 className="text-lg font-semibold mb-2">
-                Ready to start a project?
+                Have an engineering opportunity?
               </h3>
               <p className="text-muted-foreground leading-relaxed text-sm">
-                I&apos;m currently available for freelance projects. Whether you
-                need a full website, a web application, or just want to chat
-                about an idea — I&apos;d love to hear from you.
+                Let&apos;s talk about full-stack, mobile, backend, or AI integration
+                opportunities. For roles, collaborations, or a project you have in
+                mind, I&apos;d love to hear from you.
               </p>
             </div>
 

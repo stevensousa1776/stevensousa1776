@@ -11,11 +11,12 @@ import { SocialIconButton } from "@/components/SocialIconButton";
 import { getCurrentUtcOffset } from "@/lib/getTimeZone";
 import WordRotator from "./WordRotator";
 import { projects } from "@/lib/allProjects";
+import { profile } from "@/lib/siteConfig";
 
 const stats = [
-  { value: (new Date()).getFullYear() - 2020, label: "Years Coding" },
+  { value: 2025, label: "Software Engineer Since" },
   { value: projects.length,  label: "Projects Built" },
-  { value: 2,  label: "Degrees Earned" },
+  { value: 2,  label: "Mobile Platforms: iOS & Android" },
 ];
 
 const container: Variants = {
@@ -49,7 +50,7 @@ export default function About() {
           <motion.div variants={item} className="mt-10 mb-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-green-500/30 bg-green-500/10 px-3 py-1 text-xs font-semibold text-green-600 dark:text-green-400">
               <span className="size-1.5 rounded-full bg-green-500 animate-pulse" />
-              Available for Freelance
+              Open to Opportunities
             </span>
           </motion.div>
 
@@ -62,14 +63,20 @@ export default function About() {
           </motion.h1>
 
           {/* Rotating subheading */}
-          <motion.p
-            variants={item}
-            className="flex flex-wrap items-center gap-x-2 text-lg sm:text-xl text-muted-foreground font-medium mb-5"
-          >
-            <span>I build</span>
-            <WordRotator />
-            <span>web experiences.</span>
-          </motion.p>
+          <motion.div variants={item}>
+            <p
+              className="flex flex-wrap items-center gap-x-2 text-lg sm:text-xl text-muted-foreground font-medium mb-5"
+            >
+              <span>I build</span>
+              <span className="sr-only">mobile, web, backend, and AI-integrated</span>
+              <WordRotator />
+              <span>software.</span>
+            </p>
+
+            <p className="text-muted-foreground leading-relaxed mb-5">
+              {profile.introduction}
+            </p>
+          </motion.div>
 
           {/* Role + location */}
           <motion.div
@@ -77,7 +84,7 @@ export default function About() {
             className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground mb-8"
           >
             <span className="font-medium text-foreground">
-              Full-Stack Developer
+              {profile.role}
             </span>
             <span className="flex items-center gap-1.5">
               <MapPin className="size-3.5" />
@@ -92,8 +99,8 @@ export default function About() {
           {/* CTAs */}
           <motion.div variants={item} className="flex flex-wrap gap-3 mb-7">
             <Button asChild size="lg">
-              <Link href="/projects">
-                View My Work
+              <Link href="/about#experience">
+                View My Experience
                 <ArrowRight className="size-4" />
               </Link>
             </Button>

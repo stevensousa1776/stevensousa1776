@@ -34,7 +34,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
                 <div>
                   <Badge variant="default" className="gap-1.5 h-auto px-2.5 py-1">
                     <Star className="size-3" />
-                    Client Work
+                    {project.category === "professional" ? "Client Work" : "Web Application"}
                   </Badge>
                 </div>
 
@@ -78,7 +78,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
                 <Button asChild size="default">
                   <a href={project.link} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="size-4" />
-                    View Project
+                    {project.link?.includes("github.com") ? "View on GitHub" : "View Project"}
                   </a>
                 </Button>
                 <Sheet>
@@ -160,7 +160,7 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
                             rel="noopener noreferrer"
                           >
                             <ExternalLink className="size-4" />
-                            View Project
+                            {project.link?.includes("github.com") ? "View on GitHub" : "View Project"}
                           </a>
                         </Button>
                       )}
@@ -178,11 +178,11 @@ export default function FeaturedProjectCard({ project }: { project: Project }) {
               <div className="absolute top-3 right-3 z-20">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-green-500/30 bg-background/85 backdrop-blur-sm px-2.5 py-1 text-xs font-semibold text-green-600 dark:text-green-400 shadow-sm">
                   <span className="size-1.5 rounded-full bg-green-500" />
-                  Live
+                  {project.status}
                 </span>
               </div>
               {project.link ? (
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="block absolute inset-0">
+                <a href={project.link} target="_blank" rel="noopener noreferrer" className="block absolute inset-0 project-image-link">
                   <Image
                     src={project.image}
                     alt={project.name}

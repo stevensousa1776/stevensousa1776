@@ -145,3 +145,30 @@
 .animate-fade-slide-down {
   animation: fadeSlideDown 0.5s ease-out forwards;
 }
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  scroll-margin-top: 6rem;
+}
+
+.project-image-link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 30;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px black;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

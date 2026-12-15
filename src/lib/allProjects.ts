@@ -1,6 +1,6 @@
 export interface Project {
   name: string;
-  status: "Live" | "Under Development";
+  status: "Live" | "Source Available" | "Under Development";
   image: string;
   description: string;
   link?: string;
@@ -9,6 +9,7 @@ export interface Project {
   category: "professional" | "web" | "python";
   featured?: boolean;
   highlights?: string[];
+  isSpecWork?: boolean;
 }
 
 const baseURL = `/project-thumbnails/`;
@@ -37,7 +38,42 @@ export const projects: Project[] = [
     highlights: ["96 Performance", "100 Accessibility", "100 SEO", "100 Best Practices"],
   },
   {
+    name: "Resume Builder",
+    status: "Source Available",
+    image: `${baseURL}Resume Builder.jpg`,
+    description:
+      "Full-stack Django application integrating the Gemini API to generate job-specific résumés and cover letters, with Docker and AWS deployment tooling.",
+    link: "https://github.com/stevensousa1776/ResumeBuilder",
+    techStack: [
+      "Django",
+      "Docker",
+      "Supabase",
+      "Bootstrap",
+      "Google Gemini API",
+      "AWS EC2",
+      "AWS ECR",
+    ],
+    techDetails:
+      "Resume Builder is a full-stack web application that integrates with the Google Gemini API to generate tailored resumes and cover letters based on user-selected job descriptions and role-specific profiles. Built with Django and containerized via Docker, deployed on AWS EC2 with ECR. Supabase handles database management, and Bootstrap provides a modern, responsive frontend.",
+    featured: true,
+    category: "web",
+  },
+  {
+    name: "Football",
+    status: "Live",
+    image: `${baseURL}Football.jpg`,
+    description:
+      "Full-stack football dashboard integrating ESPN data across seven leagues, with schedules, standings, and account-based team preferences.",
+    link: "https://football.stevensousa.com",
+    techStack: ["Next.js", "Shadcn", "Tailwind CSS", "ESPN API", "Supabase", "Vercel"],
+    techDetails:
+      "Football is a full-stack Next.js application that interacts with the ESPN API to retrieve and process football data across seven major leagues. Supabase stores supplementary data for fast querying, and Tailwind CSS provides a dynamic, responsive interface. Users can create accounts and save favorite teams for a personalized experience.",
+    featured: true,
+    category: "web",
+  },
+  {
     name: "Acme Landscaping",
+    isSpecWork: true,
     status: "Live",
     image: `${baseURL}Acme Landscaping.png`,
     description:
@@ -53,11 +89,12 @@ export const projects: Project[] = [
     ],
     techDetails:
       "Spec work built to demonstrate what a high-quality web presence could look like for a local landscaping business. Designed a conversion-focused marketing site with service detail pages, a project gallery, and a contact form powered by Resend. Deployed on Vercel with a focus on performance and SEO.",
-    featured: true,
+    featured: false,
     category: "professional",
   },
   {
     name: "Acme Cleaning",
+    isSpecWork: true,
     status: "Live",
     image: `${baseURL}Acme Cleaning.png`,
     description: "Spec work — designed and built a modern marketing website for a residential cleaning company, featuring service pages, pricing, and a contact form for lead generation.",
@@ -72,7 +109,7 @@ export const projects: Project[] = [
     ],
     techDetails:
       "Spec work built to demonstrate what a high-quality web presence could look like for a local cleaning business. Designed a conversion-focused marketing site with service detail pages, pricing information, and a contact form powered by Resend. Deployed on Vercel with a focus on performance and SEO.",
-    featured: true,
+    featured: false,
     category: "professional",
   },
   {
@@ -81,50 +118,18 @@ export const projects: Project[] = [
     image: `${baseURL}Holy Bible.jpg`,
     description:
       "Grow yourself spiritually and get closer to God by reading the Scriptures, studying customized study plans and devotionals.",
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "AWS RDS", "S3", "Vercel"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     techDetails:
-      "The Bible Web App aims to make scripture accessible, intuitive, and meaningful for users worldwide. Key goals include accessibility for all users, study plans and community interaction for engagement, a production-ready cloud deployment via Vercel and Supabase, and a future React Native mobile expansion. Built as a personal project to master modern web development while supporting spiritual growth.",
-    category: "web",
-  },
-  {
-    name: "Football",
-    status: "Live",
-    image: `${baseURL}Football.jpg`,
-    description:
-      "Track major football league standings, game schedules, and news across seven leagues worldwide. Perfect for football junkies needing a quick fix.",
-    link: "https://football.stevensousa.com",
-    techStack: ["Next.js", "Shadcn", "Tailwind CSS", "ESPN API", "Supabase", "Vercel"],
-    techDetails:
-      "Football is a full-stack Next.js application that interacts with the ESPN API to retrieve and process football data across seven major leagues. Supabase stores supplementary data for fast querying, and Tailwind CSS provides a dynamic, responsive interface. Users can create accounts and save favorite teams for a personalized experience.",
-    category: "web",
-  },
-  {
-    name: "Resume Builder",
-    status: "Live",
-    image: `${baseURL}Resume Builder.jpg`,
-    description:
-      "Leverage Google Gemini AI to build resumes and cover letters tailored specifically to a selected job description.",
-    link: "https://resume-builder-t6fw.onrender.com",
-    techStack: [
-      "Django",
-      "Docker",
-      "Supabase",
-      "Bootstrap",
-      "Google Gemini API",
-      "AWS EC2",
-      "AWS ECR",
-    ],
-    techDetails:
-      "Resume Builder is a full-stack web application that integrates with the Google Gemini API to generate tailored resumes and cover letters based on user-selected job descriptions and role-specific profiles. Built with Django and containerized via Docker, deployed on AWS EC2 with ECR. Supabase handles database management, and Bootstrap provides a modern, responsive frontend.",
+      "Personal scripture-reading application in development with Next.js, TypeScript, and Tailwind CSS. Study plans, devotionals, and cloud deployment remain project goals rather than shipped capabilities.",
     category: "web",
   },
   {
     name: "Population Analysis",
-    status: "Live",
+    status: "Source Available",
     image: `${baseURL}AI.jpg`,
     description:
       "Explore and analyze population data from the World Bank using machine learning algorithms, providing insights into global trends and statistics.",
-    link: "https://github.com/Stevensousa67/Artificial-Intelligence/tree/main/Population_History_App",
+    link: "https://github.com/stevensousa1776/Artificial-Intelligence/tree/main/Population_History_App",
     techStack: ["Python", "Pandas", "Matplotlib", "Seaborn", "Flask", "Bootstrap"],
     techDetails:
       "Population Analysis is a data visualization web application that applies machine learning algorithms — Linear Regression, ARIMA, and K-Means Clustering — to World Bank population data. Built with Python and Flask, using Pandas for data manipulation and Matplotlib/Seaborn for visualization. Users can upload their own datasets to generate custom insights and charts.",
@@ -132,11 +137,11 @@ export const projects: Project[] = [
   },
   {
     name: "Meteorite Landings",
-    status: "Live",
+    status: "Source Available",
     image: `${baseURL}Meteorite Landings.jpg`,
     description:
       "Explore meteorite landing data straight from NASA, providing insights into landings and characteristics across over 10,000 recorded events.",
-    link: "https://github.com/Stevensousa67/COMP390/tree/main/Assignment%201.2",
+    link: "https://github.com/stevensousa1776/COMP390/tree/main/Assignment%201.2",
     techStack: ["Python", "NASA API"],
     techDetails:
       "Meteorite Landings is a terminal application that allows users to explore meteorite landing data provided by NASA. It processes a raw dataset of over 10,000 meteorite landings worldwide, letting users view classification, fall status, and coordinates for each event. Built as an educational tool for those interested in space science.",
@@ -144,11 +149,11 @@ export const projects: Project[] = [
   },
   {
     name: "Enigma Machine",
-    status: "Live",
+    status: "Source Available",
     image: `${baseURL}Enigma Machine.jpg`,
     description:
       "Experience the mystery of the Enigma Machine. Encrypt and decrypt messages just like the cipher device used during World War II.",
-    link: "https://github.com/Stevensousa67/CSC105/tree/main/Moodle_Assignments/Capstone%20Project",
+    link: "https://github.com/stevensousa1776/CSC105/tree/main/Moodle_Assignments/Capstone%20Project",
     techStack: ["Python"],
     techDetails:
       "Enigma Machine is a Python GUI application that simulates the historical cipher device used during World War II. Users can input messages, select rotor configurations, and see encrypted or decrypted output in real-time. Serves as both an educational tool and a tribute to early cryptographic ingenuity.",

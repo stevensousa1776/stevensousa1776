@@ -107,7 +107,7 @@ export default function MyJourney() {
   const headingInView = useInView(headingRef, { once: true, margin: "-60px" });
 
   return (
-    <section className="px-4 mt-16">
+    <section id="experience" className="px-4 mt-16 scroll-mt-24">
       <motion.h2
         ref={headingRef}
         className="text-3xl md:text-4xl font-bold tracking-tight text-center mb-14"
@@ -115,7 +115,7 @@ export default function MyJourney() {
         animate={headingInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
       >
-        My Journey
+        Experience &amp; Education
       </motion.h2>
 
       {/* Timeline */}
